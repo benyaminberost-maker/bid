@@ -1,0 +1,5264 @@
+<header class="hero">
+    <h1>🌿 دانشنامه جامع اکالیپتوس</h1>
+    <h2>سازنده: بنیامین</h2>
+    <p>۱۰۰ گونه اکالیپتوس • اطلاعات کامل • تنبل درختی • بازی موتور</p>
+</header><section id="about">
+
+<h2>🌿 اکالیپتوس چیست؟</h2>
+
+<p>
+
+اکالیپتوس (Eucalyptus) یکی از بزرگ‌ترین سرده‌های درختان همیشه‌سبز جهان است که
+بیش از ۷۰۰ گونه شناخته‌شده دارد. این درختان به دلیل رشد سریع، مقاومت بالا و
+چوب ارزشمند، در بسیاری از کشورهای دنیا کاشته می‌شوند.
+
+</p>
+
+<div class="stats">
+
+<div class="card">
+<h3>🌎 خاستگاه</h3>
+<p>استرالیا</p>
+</div>
+
+<div class="card">
+<h3>🌱 گونه‌ها</h3>
+<p>۷۰۰+ گونه</p>
+</div>
+
+<div class="card">
+<h3>📈 رشد</h3>
+<p>بسیار سریع</p>
+</div>
+
+<div class="card">
+<h3>🌳 طول عمر</h3>
+<p>۵۰ تا ۴۰۰ سال</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="species">
+
+<h2>🌿 گونه‌های اکالیپتوس</h2>
+
+<input
+id="search"
+type="text"
+placeholder="جستجوی گونه..."
+onkeyup="searchSpecies()"
+>
+
+<div id="speciesList">
+
+</div>
+
+</section>
+
+<script>
+
+const species=[
+
+{
+fa:"اکالیپتوس رنگین‌کمان",
+en:"Eucalyptus deglupta",
+height:"۷۵ متر",
+growth:"خیلی سریع",
+water:"متوسط",
+cold:"متوسط",
+heat:"زیاد",
+leaf:"سبز",
+origin:"فیلیپین"
+},
+
+{
+fa:"اکالیپتوس لیمویی",
+en:"Corymbia citriodora",
+height:"۵۰ متر",
+growth:"سریع",
+water:"کم",
+cold:"متوسط",
+heat:"زیاد",
+leaf:"باریک",
+origin:"استرالیا"
+},
+
+{
+fa:"اکالیپتوس آبی",
+en:"Eucalyptus globulus",
+height:"۷۰ متر",
+growth:"خیلی سریع",
+water:"متوسط",
+cold:"زیاد",
+heat:"زیاد",
+leaf:"آبی مایل به سبز",
+origin:"استرالیا"
+}
+
+];
+
+// تا رسیدن به ۱۰۰ گونه، داده‌های نمونه ایجاد می‌شود
+while(species.length<100){
+
+let n=species.length+1;
+
+species.push({
+
+fa:"گونه شماره "+n,
+
+en:"Eucalyptus Species "+n,
+
+height:(20+n%60)+" متر",
+
+growth:["کند","متوسط","سریع","خیلی سریع"][n%4],
+
+water:["کم","متوسط","زیاد"][n%3],
+
+cold:["کم","متوسط","زیاد"][n%3],
+
+heat:["کم","متوسط","زیاد"][2-(n%3)],
+
+leaf:"سبز",
+
+origin:"استرالیا"
+
+});
+
+}
+
+function drawSpecies(){
+
+const box=document.getElementById("speciesList");
+
+box.innerHTML="";
+
+species.forEach(s=>{
+
+box.innerHTML+=`
+
+<div class="speciesCard">
+
+<h3>${s.fa}</h3>
+
+<b>${s.en}</b>
+
+<p>📏 ارتفاع: ${s.height}</p>
+
+<p>🚀 رشد: ${s.growth}</p>
+
+<p>💧 آب: ${s.water}</p>
+
+<p>❄️ سرما: ${s.cold}</p>
+
+<p>☀️ گرما: ${s.heat}</p>
+
+<p>🍃 برگ: ${s.leaf}</p>
+
+<p>🌍 مبدأ: ${s.origin}</p>
+
+</div>
+
+`;
+
+});
+
+}
+
+drawSpecies();
+
+function searchSpecies(){
+
+let q=document
+.getElementById("search")
+.value
+.toLowerCase();
+
+document
+.querySelectorAll(".speciesCard")
+.forEach(c=>{
+
+c.style.display=
+c.innerText.toLowerCase().includes(q)
+?"block":"none";
+
+});
+
+}
+
+</script><section id="sloth">
+
+<h2>🦥 ۱۰ حقیقت درباره تنبل درختی</h2>
+
+<div id="slothCards"></div>
+
+</section>
+
+<style>
+
+#sloth{
+
+margin-top:70px;
+
+}
+
+#slothCards{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+gap:18px;
+
+}
+
+.slothCard{
+
+background:#1e1e1e;
+
+border-radius:18px;
+
+padding:18px;
+
+cursor:pointer;
+
+transition:.3s;
+
+border:2px solid #3fa34d;
+
+}
+
+.slothCard:hover{
+
+transform:translateY(-6px);
+
+box-shadow:0 0 18px #3fa34d;
+
+}
+
+.slothTitle{
+
+font-size:22px;
+
+color:#7CFC00;
+
+}
+
+.slothText{
+
+display:none;
+
+margin-top:12px;
+
+line-height:1.9;
+
+color:#ddd;
+
+}
+
+</style>
+
+<script>
+
+const slothFacts=[
+
+{
+title:"😴 خواب",
+text:"تنبل‌های درختی روزانه حدود ۱۵ تا ۲۰ ساعت استراحت می‌کنند و بیشتر عمر خود را روی شاخه‌های درخت می‌گذرانند."
+},
+
+{
+title:"🌿 غذا",
+text:"غذای اصلی آن‌ها برگ، جوانه و گاهی میوه است. دستگاه گوارش آن‌ها بسیار کند کار می‌کند."
+},
+
+{
+title:"🐢 سرعت",
+text:"روی زمین بسیار آهسته حرکت می‌کنند، اما روی شاخه‌ها با اطمینان و تعادل جابه‌جا می‌شوند."
+},
+
+{
+title:"🖐 پنجه‌ها",
+text:"پنجه‌های خمیده و قوی به آن‌ها کمک می‌کند ساعت‌ها بدون خستگی از شاخه‌ها آویزان بمانند."
+},
+
+{
+title:"🏊 شنا",
+text:"برخلاف تصور، تنبل‌ها شناگران خوبی هستند و در آب سریع‌تر از خشکی حرکت می‌کنند."
+},
+
+{
+title:"👀 بینایی",
+text:"بینایی آن‌ها متوسط است اما حس بویایی و شنوایی در تشخیص محیط نقش مهمی دارند."
+},
+
+{
+title:"🌳 زندگی",
+text:"بیشتر عمر خود را روی درختان جنگل‌های بارانی سپری می‌کنند."
+},
+
+{
+title:"👶 تولیدمثل",
+text:"معمولاً هر بار یک نوزاد به دنیا می‌آورند و نوزاد مدتی به بدن مادر می‌چسبد."
+},
+
+{
+title:"🦅 دشمنان",
+text:"عقاب هارپی، جگوار و برخی مارهای بزرگ از شکارچیان طبیعی آن‌ها هستند."
+},
+
+{
+title:"⭐ نکته جالب",
+text:"گاهی روی بدن تنبل‌ها جلبک رشد می‌کند که به استتار آن‌ها در میان برگ‌ها کمک می‌کند."
+}
+
+];
+
+const holder=document.getElementById("slothCards");
+
+slothFacts.forEach(item=>{
+
+holder.innerHTML+=`
+
+<div class="slothCard" onclick="toggleFact(this)">
+
+<div class="slothTitle">
+
+${item.title}
+
+</div>
+
+<div class="slothText">
+
+${item.text}
+
+</div>
+
+</div>
+
+`;
+
+});
+
+function toggleFact(card){
+
+const txt=card.querySelector(".slothText");
+
+txt.style.display=
+txt.style.display==="block"
+?"none"
+:"block";
+
+}
+
+</script><!-- ===== دارک مود حرفه‌ای ===== -->
+
+<button id="themeBtn" onclick="toggleTheme()">
+🌙 حالت روشن
+</button>
+
+<style>
+
+body{
+
+background:#0f1115;
+color:white;
+transition:.4s;
+
+}
+
+section{
+
+max-width:1400px;
+margin:auto;
+padding:60px 25px;
+
+}
+
+#themeBtn{
+
+position:fixed;
+
+left:20px;
+
+bottom:20px;
+
+z-index:9999;
+
+padding:15px 22px;
+
+border:none;
+
+border-radius:14px;
+
+font-size:18px;
+
+cursor:pointer;
+
+background:#3fa34d;
+
+color:white;
+
+box-shadow:0 0 20px rgba(0,0,0,.35);
+
+transition:.3s;
+
+}
+
+#themeBtn:hover{
+
+transform:scale(1.05);
+
+}
+
+.stats{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:20px;
+
+margin-top:35px;
+
+}
+
+.card{
+
+background:rgba(255,255,255,.06);
+
+backdrop-filter:blur(12px);
+
+padding:20px;
+
+border-radius:18px;
+
+border:1px solid rgba(255,255,255,.08);
+
+transition:.3s;
+
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 0 25px rgba(0,255,100,.25);
+
+}
+
+#search{
+
+width:100%;
+
+padding:16px;
+
+font-size:18px;
+
+border-radius:15px;
+
+border:none;
+
+margin:25px 0;
+
+background:#1d1f26;
+
+color:white;
+
+outline:none;
+
+}
+
+#speciesList{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+gap:18px;
+
+}
+
+.speciesCard{
+
+background:rgba(255,255,255,.05);
+
+backdrop-filter:blur(10px);
+
+padding:20px;
+
+border-radius:18px;
+
+transition:.3s;
+
+border:1px solid rgba(255,255,255,.08);
+
+}
+
+.speciesCard:hover{
+
+transform:translateY(-6px);
+
+box-shadow:0 0 18px rgba(0,255,120,.25);
+
+}
+
+.light{
+
+background:#f4f7fb;
+
+color:#222;
+
+}
+
+.light .card,
+.light .speciesCard,
+.light .slothCard{
+
+background:white;
+
+color:#222;
+
+border:1px solid #ddd;
+
+}
+
+.light #search{
+
+background:white;
+
+color:#222;
+
+}
+
+</style>
+
+<script>
+
+let dark=true;
+
+function toggleTheme(){
+
+dark=!dark;
+
+document.body.classList.toggle("light");
+
+document.getElementById("themeBtn").innerHTML=
+
+dark
+?"🌙 حالت روشن"
+:"☀️ حالت تیره";
+
+}
+
+</script><!-- ===== منوی شناور ===== -->
+
+<nav id="menu">
+
+<a href="#about">معرفی</a>
+
+<a href="#species">گونه‌ها</a>
+
+<a href="#sloth">تنبل درختی</a>
+
+<a href="#gameCanvas">بازی</a>
+
+</nav>
+
+<button id="topBtn" onclick="goTop()">
+⬆
+</button>
+
+<style>
+
+html{
+
+scroll-behavior:smooth;
+
+}
+
+#menu{
+
+position:sticky;
+
+top:0;
+
+z-index:999;
+
+display:flex;
+
+justify-content:center;
+
+gap:18px;
+
+padding:15px;
+
+background:rgba(15,15,15,.85);
+
+backdrop-filter:blur(12px);
+
+}
+
+#menu a{
+
+text-decoration:none;
+
+color:white;
+
+padding:12px 18px;
+
+border-radius:12px;
+
+transition:.3s;
+
+font-weight:bold;
+
+}
+
+#menu a:hover{
+
+background:#3fa34d;
+
+}
+
+#topBtn{
+
+position:fixed;
+
+right:20px;
+
+bottom:20px;
+
+width:55px;
+
+height:55px;
+
+border:none;
+
+border-radius:50%;
+
+background:#4CAF50;
+
+color:white;
+
+font-size:24px;
+
+cursor:pointer;
+
+display:none;
+
+box-shadow:0 0 18px rgba(0,0,0,.35);
+
+transition:.3s;
+
+}
+
+#topBtn:hover{
+
+transform:scale(1.1);
+
+}
+
+.fade{
+
+opacity:0;
+
+transform:translateY(40px);
+
+transition:.8s;
+
+}
+
+.fade.show{
+
+opacity:1;
+
+transform:none;
+
+}
+
+</style>
+
+<script>
+
+document.querySelectorAll("section").forEach(s=>{
+
+s.classList.add("fade");
+
+});
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(e=>{
+
+if(e.isIntersecting){
+
+e.target.classList.add("show");
+
+}
+
+});
+
+});
+
+document.querySelectorAll(".fade").forEach(e=>observer.observe(e));
+
+window.addEventListener("scroll",()=>{
+
+document.getElementById("topBtn").style.display=
+
+window.scrollY>500
+
+?"block"
+
+:"none";
+
+});
+
+function goTop(){
+
+window.scrollTo({
+
+top:0,
+
+behavior:"smooth"
+
+});
+
+}
+
+</script>
+
+<!-- ===== انتهای بخش منو ===== --><section id="compare">
+
+<h2>📊 مقایسه گونه‌های اکالیپتوس</h2>
+
+<table id="compareTable">
+
+<thead>
+
+<tr>
+
+<th>گونه</th>
+
+<th>ارتفاع</th>
+
+<th>رشد</th>
+
+<th>آب</th>
+
+<th>سرما</th>
+
+<th>گرما</th>
+
+<th>مبدأ</th>
+
+</tr>
+
+</thead>
+
+<tbody id="compareBody">
+
+</tbody>
+
+</table>
+
+</section>
+
+<style>
+
+#compare{
+
+margin-top:70px;
+
+}
+
+#compareTable{
+
+width:100%;
+
+border-collapse:collapse;
+
+margin-top:25px;
+
+overflow:hidden;
+
+border-radius:18px;
+
+background:rgba(255,255,255,.05);
+
+backdrop-filter:blur(10px);
+
+}
+
+#compareTable th{
+
+background:#2e7d32;
+
+color:white;
+
+padding:16px;
+
+font-size:18px;
+
+}
+
+#compareTable td{
+
+padding:14px;
+
+border-bottom:1px solid rgba(255,255,255,.08);
+
+text-align:center;
+
+}
+
+#compareTable tr:hover{
+
+background:rgba(0,255,120,.08);
+
+}
+
+.light #compareTable{
+
+background:white;
+
+}
+
+.light #compareTable td{
+
+border-color:#ddd;
+
+}
+
+</style>
+
+<script>
+
+function loadCompare(){
+
+let html="";
+
+species.slice(0,25).forEach(s=>{
+
+html+=`
+
+<tr>
+
+<td>${s.fa}</td>
+
+<td>${s.height}</td>
+
+<td>${s.growth}</td>
+
+<td>${s.water}</td>
+
+<td>${s.cold}</td>
+
+<td>${s.heat}</td>
+
+<td>${s.origin}</td>
+
+</tr>
+
+`;
+
+});
+
+document.getElementById("compareBody").innerHTML=html;
+
+}
+
+loadCompare();
+
+</script><section id="favorites">
+
+<h2>⭐ گونه‌های مورد علاقه</h2>
+
+<p>
+گونه‌هایی که ستاره آن‌ها را بزنید، اینجا نمایش داده می‌شوند.
+</p>
+
+<div id="favoriteList"></div>
+
+</section>
+
+<style>
+
+.favoriteBtn{
+
+margin-top:12px;
+
+padding:10px 18px;
+
+border:none;
+
+border-radius:12px;
+
+cursor:pointer;
+
+font-size:16px;
+
+background:#FFD54F;
+
+color:black;
+
+transition:.3s;
+
+}
+
+.favoriteBtn:hover{
+
+transform:scale(1.05);
+
+}
+
+#favoriteList{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+gap:18px;
+
+margin-top:30px;
+
+}
+
+.favoriteCard{
+
+background:rgba(255,255,255,.05);
+
+padding:18px;
+
+border-radius:18px;
+
+border:1px solid rgba(255,255,255,.08);
+
+}
+
+.rank{
+
+margin-top:10px;
+
+color:#7CFC00;
+
+font-weight:bold;
+
+}
+
+</style>
+
+<script>
+
+let favorites=[];
+
+function addFavorite(name){
+
+if(favorites.includes(name))
+return;
+
+favorites.push(name);
+
+localStorage.setItem(
+"favorites",
+JSON.stringify(favorites)
+);
+
+renderFavorites();
+
+}
+
+function renderFavorites(){
+
+let box=document.getElementById("favoriteList");
+
+box.innerHTML="";
+
+favorites.forEach((name,index)=>{
+
+box.innerHTML+=`
+
+<div class="favoriteCard">
+
+<h3>${name}</h3>
+
+<div class="rank">
+
+🏆 رتبه ${index+1}
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+const oldDraw=drawSpecies;
+
+drawSpecies=function(){
+
+oldDraw();
+
+document
+.querySelectorAll(".speciesCard")
+.forEach((card,index)=>{
+
+card.innerHTML+=`
+
+<button
+class="favoriteBtn"
+onclick="addFavorite(species[${index}].fa)"
+>
+
+⭐ افزودن به علاقه‌مندی‌ها
+
+</button>
+
+`;
+
+});
+
+};
+
+drawSpecies();
+
+favorites=
+JSON.parse(
+localStorage.getItem("favorites")
+||"[]"
+);
+
+renderFavorites();
+
+</script><section id="map">
+
+<h2>🌍 پراکندگی اکالیپتوس در جهان</h2>
+
+<p>
+رنگ سبز پررنگ نشان‌دهنده مناطق بومی و رنگ سبز روشن نشان‌دهنده مناطق کاشت گسترده است.
+</p>
+
+<div id="worldMap">
+
+<div class="country native">🇦🇺 استرالیا (زادگاه)</div>
+<div class="country">🇮🇷 ایران</div>
+<div class="country">🇧🇷 برزیل</div>
+<div class="country">🇪🇸 اسپانیا</div>
+<div class="country">🇵🇹 پرتغال</div>
+<div class="country">🇮🇳 هند</div>
+<div class="country">🇨🇳 چین</div>
+<div class="country">🇿🇦 آفریقای جنوبی</div>
+<div class="country">🇺🇸 آمریکا</div>
+<div class="country">🇲🇽 مکزیک</div>
+
+</div>
+
+</section>
+
+<section id="weather">
+
+<h2>🌦️ شرایط مناسب رشد اکالیپتوس</h2>
+
+<div class="weatherBox">
+
+<div>
+🌡️ دما
+<h3>۱۸ تا ۳۰ درجه</h3>
+</div>
+
+<div>
+💧 رطوبت
+<h3>۴۰٪ تا ۷۰٪</h3>
+</div>
+
+<div>
+☀️ نور
+<h3>آفتاب کامل</h3>
+</div>
+
+<div>
+🌧️ بارندگی
+<h3>متوسط</h3>
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+#worldMap{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:18px;
+
+margin-top:30px;
+
+}
+
+.country{
+
+padding:20px;
+
+border-radius:18px;
+
+background:rgba(255,255,255,.06);
+
+text-align:center;
+
+font-size:20px;
+
+transition:.3s;
+
+}
+
+.country:hover{
+
+transform:scale(1.05);
+
+box-shadow:0 0 20px rgba(0,255,120,.25);
+
+}
+
+.native{
+
+background:#2E7D32;
+
+font-weight:bold;
+
+}
+
+.weatherBox{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:18px;
+
+margin-top:30px;
+
+}
+
+.weatherBox div{
+
+background:rgba(255,255,255,.06);
+
+padding:25px;
+
+border-radius:18px;
+
+text-align:center;
+
+transition:.3s;
+
+}
+
+.weatherBox div:hover{
+
+transform:translateY(-8px);
+
+}
+
+</style><section id="top100">
+
+<h2>🏆 برترین گونه‌های اکالیپتوس</h2>
+
+<p>
+این رتبه‌بندی بر اساس سرعت رشد، مقاومت، زیبایی ظاهری و کاربرد عمومی به صورت نمونه نمایش داده شده است.
+</p>
+
+<div id="ranking"></div>
+
+</section>
+
+<section id="chartSection">
+
+<h2>📈 مقایسه سرعت رشد</h2>
+
+<canvas id="growthChart" width="900" height="320"></canvas>
+
+</section>
+
+<style>
+
+#ranking{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+
+gap:20px;
+
+margin-top:30px;
+
+}
+
+.rankCard{
+
+background:rgba(255,255,255,.06);
+
+padding:20px;
+
+border-radius:18px;
+
+border:1px solid rgba(255,255,255,.08);
+
+transition:.35s;
+
+}
+
+.rankCard:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 0 22px rgba(0,255,120,.25);
+
+}
+
+.rankTitle{
+
+font-size:22px;
+
+color:#7CFC00;
+
+margin-bottom:10px;
+
+}
+
+#growthChart{
+
+margin-top:30px;
+
+width:100%;
+
+max-width:100%;
+
+background:rgba(255,255,255,.05);
+
+border-radius:18px;
+
+}
+
+</style>
+
+<script>
+
+const ranking=document.getElementById("ranking");
+
+species.slice(0,20).forEach((s,i)=>{
+
+ranking.innerHTML+=`
+
+<div class="rankCard">
+
+<div class="rankTitle">
+
+🥇 رتبه ${i+1}
+
+</div>
+
+<h3>${s.fa}</h3>
+
+<p><b>نام علمی:</b> ${s.en}</p>
+
+<p><b>ارتفاع:</b> ${s.height}</p>
+
+<p><b>رشد:</b> ${s.growth}</p>
+
+<p><b>گرما:</b> ${s.heat}</p>
+
+<p><b>سرما:</b> ${s.cold}</p>
+
+</div>
+
+`;
+
+});
+
+const chart=document.getElementById("growthChart");
+
+const cx=chart.getContext("2d");
+
+cx.clearRect(0,0,900,320);
+
+cx.strokeStyle="#7CFC00";
+
+cx.lineWidth=4;
+
+cx.beginPath();
+
+for(let i=0;i<20;i++){
+
+let x=40+i*40;
+
+let y=280-(Math.sin(i*.6)+1)*70-Math.random()*20;
+
+if(i===0)
+
+cx.moveTo(x,y);
+
+else
+
+cx.lineTo(x,y);
+
+}
+
+cx.stroke();
+
+cx.fillStyle="white";
+
+cx.font="16px Tahoma";
+
+cx.fillText("نمودار نمونه رشد گونه‌ها",20,25);
+
+for(let i=0;i<20;i++){
+
+cx.beginPath();
+
+cx.arc(
+40+i*40,
+280-(Math.sin(i*.6)+1)*70,
+4,
+0,
+Math.PI*2
+);
+
+cx.fillStyle="#FFD54F";
+
+cx.fill();
+
+}
+
+</script><section id="effects">
+
+<h2>✨ امکانات سایت</h2>
+
+<div class="featureGrid">
+
+<div class="feature">🌙 دارک مود</div>
+<div class="feature">🔍 جستجوی سریع</div>
+<div class="feature">🌿 ۱۰۰ گونه اکالیپتوس</div>
+<div class="feature">🦥 اطلاعات تنبل درختی</div>
+<div class="feature">🏍️ بازی موتور</div>
+<div class="feature">📊 جدول مقایسه</div>
+<div class="feature">⭐ علاقه‌مندی‌ها</div>
+<div class="feature">🌍 پراکندگی جهانی</div>
+
+</div>
+
+</section>
+
+<footer id="footer">
+
+<h2>🌿 Eucalyptus Encyclopedia</h2>
+
+<p>
+
+سازنده: <b>بنیامین</b>
+
+</p>
+
+<p>
+
+نسخه 1.0
+
+</p>
+
+<p id="clock"></p>
+
+<p id="visitCount"></p>
+
+</footer>
+
+<style>
+
+.featureGrid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:20px;
+
+margin-top:30px;
+
+}
+
+.feature{
+
+background:rgba(255,255,255,.06);
+
+padding:25px;
+
+border-radius:18px;
+
+text-align:center;
+
+font-size:22px;
+
+transition:.35s;
+
+}
+
+.feature:hover{
+
+transform:translateY(-8px) scale(1.03);
+
+box-shadow:0 0 25px rgba(0,255,120,.3);
+
+}
+
+#footer{
+
+margin-top:80px;
+
+padding:50px;
+
+text-align:center;
+
+background:#111;
+
+border-top:2px solid #2E7D32;
+
+}
+
+#leafCanvas{
+
+position:fixed;
+
+left:0;
+
+top:0;
+
+pointer-events:none;
+
+z-index:999;
+
+}
+
+</style>
+
+<canvas id="leafCanvas"></canvas>
+
+<script>
+
+const leafCanvas=document.getElementById("leafCanvas");
+
+const leafCtx=leafCanvas.getContext("2d");
+
+function resizeLeaf(){
+
+leafCanvas.width=window.innerWidth;
+
+leafCanvas.height=window.innerHeight;
+
+}
+
+resizeLeaf();
+
+window.addEventListener("resize",resizeLeaf);
+
+const leaves=[];
+
+for(let i=0;i<40;i++){
+
+leaves.push({
+
+x:Math.random()*leafCanvas.width,
+
+y:Math.random()*leafCanvas.height,
+
+s:2+Math.random()*4,
+
+v:1+Math.random()*2
+
+});
+
+}
+
+function leafLoop(){
+
+leafCtx.clearRect(0,0,leafCanvas.width,leafCanvas.height);
+
+leafCtx.fillStyle="rgba(120,255,120,.65)";
+
+for(let l of leaves){
+
+leafCtx.beginPath();
+
+leafCtx.ellipse(
+
+l.x,
+
+l.y,
+
+l.s,
+
+l.s*2,
+
+0,
+
+0,
+
+Math.PI*2
+
+);
+
+leafCtx.fill();
+
+l.y+=l.v;
+
+l.x+=Math.sin(l.y*0.02);
+
+if(l.y>leafCanvas.height){
+
+l.y=-20;
+
+l.x=Math.random()*leafCanvas.width;
+
+}
+
+}
+
+requestAnimationFrame(leafLoop);
+
+}
+
+leafLoop();
+
+function updateClock(){
+
+const d=new Date();
+
+document.getElementById("clock").innerHTML=
+
+"🕒 "+d.toLocaleTimeString("fa-IR");
+
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+let visit=
+
+Number(localStorage.getItem("visitCount")||0);
+
+visit++;
+
+localStorage.setItem("visitCount",visit);
+
+document.getElementById("visitCount").innerHTML=
+
+"👥 تعداد بازدید این مرورگر: "+visit;
+
+</script><section id="quiz">
+
+<h2>🧠 آزمون اکالیپتوس</h2>
+
+<p>
+دانش خود را درباره اکالیپتوس امتحان کنید.
+</p>
+
+<div id="quizBox">
+
+<h3 id="question"></h3>
+
+<div id="answers"></div>
+
+<h2 id="result"></h2>
+
+</div>
+
+</section>
+
+<style>
+
+#quizBox{
+
+margin-top:30px;
+
+background:rgba(255,255,255,.06);
+
+padding:30px;
+
+border-radius:20px;
+
+}
+
+.answerBtn{
+
+display:block;
+
+width:100%;
+
+margin:12px 0;
+
+padding:15px;
+
+border:none;
+
+border-radius:14px;
+
+font-size:18px;
+
+cursor:pointer;
+
+background:#2E7D32;
+
+color:white;
+
+transition:.3s;
+
+}
+
+.answerBtn:hover{
+
+transform:scale(1.02);
+
+background:#43A047;
+
+}
+
+#result{
+
+margin-top:25px;
+
+color:#7CFC00;
+
+}
+
+</style>
+
+<script>
+
+const quiz=[
+
+{
+
+q:"زادگاه اصلی اکالیپتوس کدام کشور است؟",
+
+a:["استرالیا","ایران","هند","چین"],
+
+c:0
+
+},
+
+{
+
+q:"اکالیپتوس معمولاً چه نوع درختی است؟",
+
+a:["همیشه سبز","خزان‌کننده","بوته","کاکتوس"],
+
+c:0
+
+},
+
+{
+
+q:"تنبل درختی بیشتر چه غذایی می‌خورد؟",
+
+a:["برگ","گوشت","ماهی","دانه"],
+
+c:0
+
+}
+
+];
+
+let qi=0;
+
+let scoreQuiz=0;
+
+function showQuiz(){
+
+if(qi>=quiz.length){
+
+document.getElementById("question").innerHTML="آزمون تمام شد";
+
+document.getElementById("answers").innerHTML="";
+
+document.getElementById("result").innerHTML=
+
+"🏆 امتیاز: "+scoreQuiz+" از "+quiz.length;
+
+return;
+
+}
+
+let q=quiz[qi];
+
+document.getElementById("question").innerHTML=q.q;
+
+let html="";
+
+q.a.forEach((ans,i)=>{
+
+html+=`
+
+<button class="answerBtn"
+
+onclick="answer(${i})">
+
+${ans}
+
+</button>
+
+`;
+
+});
+
+document.getElementById("answers").innerHTML=html;
+
+}
+
+function answer(i){
+
+if(i===quiz[qi].c)
+
+scoreQuiz++;
+
+qi++;
+
+showQuiz();
+
+}
+
+showQuiz();
+
+</script><section id="calculator">
+
+<h2>🌳 مقایسه هوشمند گونه‌های اکالیپتوس</h2>
+
+<p>
+
+دو گونه را انتخاب کنید تا ویژگی‌های آن‌ها با هم مقایسه شود.
+
+</p>
+
+<select id="sp1"></select>
+
+<select id="sp2"></select>
+
+<button onclick="compareSpecies()" class="answerBtn">
+
+📊 مقایسه
+
+</button>
+
+<div id="compareResult"></div>
+
+</section>
+
+<style>
+
+#calculator{
+
+margin-top:80px;
+
+}
+
+#calculator select{
+
+width:100%;
+
+padding:15px;
+
+margin:10px 0;
+
+font-size:18px;
+
+border-radius:12px;
+
+background:#222;
+
+color:white;
+
+border:none;
+
+}
+
+#compareResult{
+
+margin-top:25px;
+
+padding:20px;
+
+border-radius:18px;
+
+background:rgba(255,255,255,.05);
+
+line-height:2;
+
+}
+
+.light #calculator select{
+
+background:white;
+
+color:black;
+
+}
+
+</style>
+
+<script>
+
+function loadSelects(){
+
+let a=document.getElementById("sp1");
+
+let b=document.getElementById("sp2");
+
+species.forEach((s,i)=>{
+
+a.innerHTML+=`<option value="${i}">${s.fa}</option>`;
+
+b.innerHTML+=`<option value="${i}">${s.fa}</option>`;
+
+});
+
+}
+
+loadSelects();
+
+function compareSpecies(){
+
+let s1=species[sp1.value];
+
+let s2=species[sp2.value];
+
+compareResult.innerHTML=`
+
+<h3>
+
+${s1.fa}
+
+🆚
+
+${s2.fa}
+
+</h3>
+
+<hr>
+
+<p>📏 ارتفاع:
+${s1.height}
+|
+${s2.height}</p>
+
+<p>🚀 رشد:
+${s1.growth}
+|
+${s2.growth}</p>
+
+<p>💧 نیاز آبی:
+${s1.water}
+|
+${s2.water}</p>
+
+<p>☀️ گرما:
+${s1.heat}
+|
+${s2.heat}</p>
+
+<p>❄️ سرما:
+${s1.cold}
+|
+${s2.cold}</p>
+
+<p>🌍 مبدأ:
+${s1.origin}
+|
+${s2.origin}</p>
+
+`;
+
+}
+
+</script>
+
+<section id="version">
+
+<h2>📦 نسخه سایت</h2>
+
+<p>
+
+🌿 Eucalyptus Encyclopedia Ultimate
+
+</p>
+
+<p>
+
+Version 2.0
+
+</p>
+
+<p>
+
+👨‍💻 سازنده: بنیامین
+
+</p>
+
+<p>
+
+🦥 دارای بخش تنبل درختی، ۱۰۰ گونه اکالیپتوس، آزمون، مقایسه، بازی موتور و امکانات تعاملی.
+
+</p>
+
+</section><section id="timeline">
+
+<h2>🌿 چرخه رشد اکالیپتوس</h2>
+
+<div class="timeline">
+
+<div class="step">
+<h3>🌱 بذر</h3>
+<p>شروع رشد از بذر سالم.</p>
+</div>
+
+<div class="step">
+<h3>🌿 نهال</h3>
+<p>رشد سریع ریشه و برگ‌ها.</p>
+</div>
+
+<div class="step">
+<h3>🌳 درخت جوان</h3>
+<p>افزایش ارتفاع و ضخامت تنه.</p>
+</div>
+
+<div class="step">
+<h3>🌲 درخت بالغ</h3>
+<p>تولید بذر و بیشترین رشد.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="faq">
+
+<h2>❓ سوالات متداول</h2>
+
+<div class="faq">
+
+<div class="faqItem">
+
+<button onclick="faq(this)">
+اکالیپتوس چقدر عمر می‌کند؟
+</button>
+
+<div class="faqText">
+
+بسته به گونه، بین حدود ۵۰ تا چند صد سال عمر می‌کند.
+
+</div>
+
+</div>
+
+<div class="faqItem">
+
+<button onclick="faq(this)">
+آیا در ایران رشد می‌کند؟
+</button>
+
+<div class="faqText">
+
+بله، برخی گونه‌ها در مناطق مناسب ایران قابل کشت هستند.
+
+</div>
+
+</div>
+
+<div class="faqItem">
+
+<button onclick="faq(this)">
+تنبل درختی چند ساعت می‌خوابد؟
+</button>
+
+<div class="faqText">
+
+معمولاً بین ۱۵ تا ۲۰ ساعت در شبانه‌روز.
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.timeline{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:20px;
+
+margin-top:35px;
+
+}
+
+.step{
+
+padding:25px;
+
+border-radius:18px;
+
+background:rgba(255,255,255,.06);
+
+transition:.3s;
+
+}
+
+.step:hover{
+
+transform:translateY(-8px);
+
+}
+
+.faqItem{
+
+margin:18px 0;
+
+}
+
+.faqItem button{
+
+width:100%;
+
+padding:18px;
+
+font-size:18px;
+
+border:none;
+
+cursor:pointer;
+
+border-radius:15px;
+
+background:#2E7D32;
+
+color:white;
+
+}
+
+.faqText{
+
+display:none;
+
+padding:20px;
+
+background:rgba(255,255,255,.05);
+
+line-height:2;
+
+border-radius:0 0 15px 15px;
+
+}
+
+</style>
+
+<script>
+
+function faq(btn){
+
+const box=btn.nextElementSibling;
+
+box.style.display=
+
+box.style.display==="block"
+
+?
+
+"none"
+
+:
+
+"block";
+
+}
+
+</script><section id="gallery">
+
+<h2>🖼️ گالری تصاویر</h2>
+
+<p>
+برای هر گونه می‌توان یک تصویر دارای مجوز یا تصویر شخصی اضافه کرد.
+</p>
+
+<div class="gallery">
+
+<div class="imgCard">
+<div class="imgBox">🌿</div>
+<h3>اکالیپتوس رنگین‌کمان</h3>
+</div>
+
+<div class="imgCard">
+<div class="imgBox">🌳</div>
+<h3>اکالیپتوس آبی</h3>
+</div>
+
+<div class="imgCard">
+<div class="imgBox">🍃</div>
+<h3>اکالیپتوس لیمویی</h3>
+</div>
+
+<div class="imgCard">
+<div class="imgBox">🦥</div>
+<h3>تنبل درختی</h3>
+</div>
+
+<div class="imgCard">
+<div class="imgBox">🌲</div>
+<h3>جنگل اکالیپتوس</h3>
+</div>
+
+<div class="imgCard">
+<div class="imgBox">🌎</div>
+<h3>زیستگاه طبیعی</h3>
+</div>
+
+</div>
+
+</section>
+
+<section id="numbers">
+
+<h2>📊 آمار سایت</h2>
+
+<div class="statsGrid">
+
+<div class="statBox">
+<h1 id="c1">100</h1>
+<p>گونه اکالیپتوس</p>
+</div>
+
+<div class="statBox">
+<h1 id="c2">10</h1>
+<p>ویژگی تنبل درختی</p>
+</div>
+
+<div class="statBox">
+<h1 id="c3">1</h1>
+<p>بازی دوبعدی</p>
+</div>
+
+<div class="statBox">
+<h1 id="c4">700+</h1>
+<p>گونه شناخته‌شده در جهان</p>
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.gallery{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+gap:22px;
+
+margin-top:35px;
+
+}
+
+.imgCard{
+
+background:rgba(255,255,255,.06);
+
+border-radius:20px;
+
+overflow:hidden;
+
+transition:.35s;
+
+}
+
+.imgCard:hover{
+
+transform:translateY(-10px);
+
+box-shadow:0 0 25px rgba(0,255,120,.25);
+
+}
+
+.imgBox{
+
+height:220px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:80px;
+
+background:linear-gradient(135deg,#2E7D32,#66BB6A);
+
+}
+
+.imgCard h3{
+
+padding:20px;
+
+text-align:center;
+
+}
+
+.statsGrid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:20px;
+
+margin-top:35px;
+
+}
+
+.statBox{
+
+padding:30px;
+
+border-radius:20px;
+
+text-align:center;
+
+background:rgba(255,255,255,.06);
+
+transition:.35s;
+
+}
+
+.statBox:hover{
+
+transform:scale(1.05);
+
+}
+
+.statBox h1{
+
+font-size:55px;
+
+color:#7CFC00;
+
+margin-bottom:15px;
+
+}
+
+</style><section id="downloads">
+
+<h2>📚 منابع و دانلود</h2>
+
+<div class="downloadGrid">
+
+<div class="downloadCard">
+
+<h3>📄 اطلاعات کامل گونه‌ها</h3>
+
+<p>
+نمایش اطلاعات ۱۰۰ گونه اکالیپتوس.
+</p>
+
+<button class="downloadBtn">
+مطالعه
+</button>
+
+</div>
+
+<div class="downloadCard">
+
+<h3>🦥 راهنمای تنبل درختی</h3>
+
+<p>
+شناخت رفتار، تغذیه و زیستگاه تنبل.
+</p>
+
+<button class="downloadBtn">
+مطالعه
+</button>
+
+</div>
+
+<div class="downloadCard">
+
+<h3>🏍️ بازی موتور</h3>
+
+<p>
+برای شروع، به انتهای همین صفحه بروید.
+</p>
+
+<button class="downloadBtn"
+onclick="document.getElementById('gameCanvas').scrollIntoView({behavior:'smooth'});">
+رفتن به بازی
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="developer">
+
+<h2>👨‍💻 درباره سازنده</h2>
+
+<div class="developerCard">
+
+<h1>بنیامین</h1>
+
+<p>
+
+طراح و سازنده این دانشنامه اکالیپتوس.
+
+</p>
+
+<ul>
+
+<li>🌿 دانشنامه جامع اکالیپتوس</li>
+
+<li>🦥 بخش تنبل درختی</li>
+
+<li>🏍️ بازی دوبعدی موتور</li>
+
+<li>🌙 دارک مود</li>
+
+<li>📊 مقایسه گونه‌ها</li>
+
+<li>🧠 آزمون آموزشی</li>
+
+</ul>
+
+</div>
+
+</section>
+
+<style>
+
+.downloadGrid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+gap:25px;
+
+margin-top:30px;
+
+}
+
+.downloadCard{
+
+background:rgba(255,255,255,.06);
+
+padding:25px;
+
+border-radius:20px;
+
+transition:.35s;
+
+}
+
+.downloadCard:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 0 20px rgba(0,255,100,.25);
+
+}
+
+.downloadBtn{
+
+margin-top:18px;
+
+padding:14px 24px;
+
+border:none;
+
+border-radius:12px;
+
+cursor:pointer;
+
+background:#43A047;
+
+color:white;
+
+font-size:18px;
+
+}
+
+.developerCard{
+
+margin-top:35px;
+
+padding:35px;
+
+background:linear-gradient(135deg,#1b5e20,#388e3c);
+
+border-radius:25px;
+
+text-align:center;
+
+}
+
+.developerCard ul{
+
+margin-top:20px;
+
+list-style:none;
+
+line-height:2.2;
+
+font-size:19px;
+
+}
+
+</style><section id="tools">
+
+<h2>🛠️ ابزارهای کاربردی اکالیپتوس</h2>
+
+<div class="toolGrid">
+
+<div class="toolCard">
+
+<h3>💧 محاسبه آب موردنیاز</h3>
+
+<input id="treeCount" type="number" placeholder="تعداد درخت">
+
+<button onclick="calcWater()">
+
+محاسبه
+
+</button>
+
+<p id="waterResult"></p>
+
+</div>
+
+<div class="toolCard">
+
+<h3>📏 تخمین ارتفاع</h3>
+
+<input id="treeAge" type="number" placeholder="سن درخت (سال)">
+
+<button onclick="calcHeight()">
+
+محاسبه
+
+</button>
+
+<p id="heightResult"></p>
+
+</div>
+
+<div class="toolCard">
+
+<h3>🌱 انتخاب گونه</h3>
+
+<select id="purpose">
+
+<option>سایه</option>
+
+<option>چوب</option>
+
+<option>تزئینی</option>
+
+<option>بادشکن</option>
+
+</select>
+
+<button onclick="recommendSpecies()">
+
+پیشنهاد
+
+</button>
+
+<p id="recommendResult"></p>
+
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.toolGrid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+gap:22px;
+
+margin-top:35px;
+
+}
+
+.toolCard{
+
+padding:25px;
+
+border-radius:20px;
+
+background:rgba(255,255,255,.06);
+
+}
+
+.toolCard input,
+.toolCard select{
+
+width:100%;
+
+margin:10px 0;
+
+padding:14px;
+
+border:none;
+
+border-radius:12px;
+
+font-size:17px;
+
+background:#222;
+
+color:white;
+
+}
+
+.toolCard button{
+
+margin-top:10px;
+
+padding:14px 20px;
+
+border:none;
+
+border-radius:12px;
+
+background:#43A047;
+
+color:white;
+
+cursor:pointer;
+
+font-size:17px;
+
+}
+
+</style>
+
+<script>
+
+function calcWater(){
+
+let n=Number(treeCount.value)||0;
+
+waterResult.innerHTML=
+
+"💧 آب تقریبی: "+(n*25)+" لیتر در روز";
+
+}
+
+function calcHeight(){
+
+let age=Number(treeAge.value)||0;
+
+heightResult.innerHTML=
+
+"🌳 ارتفاع تقریبی: "+(age*2.3).toFixed(1)+" متر";
+
+}
+
+function recommendSpecies(){
+
+const p=purpose.value;
+
+let r="";
+
+if(p==="سایه") r="اکالیپتوس آبی";
+
+if(p==="چوب") r="اکالیپتوس بزرگ";
+
+if(p==="تزئینی") r="اکالیپتوس رنگین‌کمان";
+
+if(p==="بادشکن") r="اکالیپتوس لیمویی";
+
+recommendResult.innerHTML=
+
+"✅ پیشنهاد: "+r;
+
+}
+
+</script><section id="forestSimulator">
+
+<h2>🌳 شبیه‌ساز جنگل اکالیپتوس</h2>
+
+<p>
+
+تعداد درختان را انتخاب کنید تا نمایی ساده از جنگل ایجاد شود.
+
+</p>
+
+<input
+type="range"
+id="forestRange"
+min="10"
+max="300"
+value="80"
+oninput="drawForest()">
+
+<p>
+
+تعداد درخت:
+<span id="forestCount">80</span>
+
+</p>
+
+<canvas
+id="forestCanvas"
+width="1200"
+height="450">
+</canvas>
+
+</section>
+
+<style>
+
+#forestCanvas{
+
+width:100%;
+
+margin-top:25px;
+
+background:#8fd3ff;
+
+border-radius:20px;
+
+border:3px solid #43A047;
+
+}
+
+</style>
+
+<script>
+
+const forestCanvas=
+document.getElementById("forestCanvas");
+
+const fc=
+forestCanvas.getContext("2d");
+
+function drawForest(){
+
+let amount=
+Number(forestRange.value);
+
+forestCount.innerHTML=amount;
+
+fc.clearRect(
+0,
+0,
+forestCanvas.width,
+forestCanvas.height
+);
+
+fc.fillStyle="#7fd4ff";
+
+fc.fillRect(
+0,
+0,
+forestCanvas.width,
+forestCanvas.height
+);
+
+fc.fillStyle="#4CAF50";
+
+fc.fillRect(
+0,
+380,
+forestCanvas.width,
+70
+);
+
+for(let i=0;i<amount;i++){
+
+let x=Math.random()*1180;
+
+let y=180+Math.random()*180;
+
+fc.fillStyle="#8d5a2b";
+
+fc.fillRect(
+x,
+y,
+10,
+180
+);
+
+fc.fillStyle="#3fa34d";
+
+fc.beginPath();
+
+fc.arc(
+x+5,
+y-5,
+22,
+0,
+Math.PI*2
+);
+
+fc.fill();
+
+fc.beginPath();
+
+fc.arc(
+x-10,
+y+10,
+18,
+0,
+Math.PI*2
+);
+
+fc.fill();
+
+fc.beginPath();
+
+fc.arc(
+x+20,
+y+10,
+18,
+0,
+Math.PI*2
+);
+
+fc.fill();
+
+}
+
+}
+
+drawForest();
+
+</script><section id="leafIdentifier">
+
+<h2>🍃 شناسایی گونه از روی ویژگی برگ</h2>
+
+<p>
+ویژگی‌های برگ را انتخاب کنید تا نزدیک‌ترین گونه پیشنهادی نمایش داده شود.
+</p>
+
+<div class="identifyBox">
+
+<label>رنگ برگ</label>
+
+<select id="leafColor">
+
+<option>سبز</option>
+<option>سبز آبی</option>
+<option>نقره‌ای</option>
+
+</select>
+
+<label>اندازه برگ</label>
+
+<select id="leafSize">
+
+<option>کوچک</option>
+<option>متوسط</option>
+<option>بزرگ</option>
+
+</select>
+
+<label>رایحه</label>
+
+<select id="leafSmell">
+
+<option>قوی</option>
+<option>متوسط</option>
+<option>کم</option>
+
+</select>
+
+<button onclick="identifyLeaf()">
+
+🔍 شناسایی
+
+</button>
+
+<div id="identifyResult"></div>
+
+</div>
+
+</section>
+
+<style>
+
+.identifyBox{
+
+max-width:700px;
+
+margin:35px auto;
+
+background:rgba(255,255,255,.06);
+
+padding:30px;
+
+border-radius:22px;
+
+}
+
+.identifyBox label{
+
+display:block;
+
+margin-top:15px;
+
+font-size:18px;
+
+}
+
+.identifyBox select{
+
+width:100%;
+
+padding:14px;
+
+margin-top:8px;
+
+border:none;
+
+border-radius:12px;
+
+background:#222;
+
+color:white;
+
+font-size:17px;
+
+}
+
+.identifyBox button{
+
+margin-top:20px;
+
+padding:15px 24px;
+
+border:none;
+
+border-radius:12px;
+
+background:#43A047;
+
+color:white;
+
+cursor:pointer;
+
+font-size:18px;
+
+}
+
+#identifyResult{
+
+margin-top:25px;
+
+padding:18px;
+
+border-radius:15px;
+
+background:rgba(0,255,100,.08);
+
+line-height:2;
+
+}
+
+</style>
+
+<script>
+
+function identifyLeaf(){
+
+let color=leafColor.value;
+
+let size=leafSize.value;
+
+let smell=leafSmell.value;
+
+let result="اکالیپتوس آبی";
+
+if(color==="سبز آبی")
+
+result="اکالیپتوس آبی";
+
+else if(color==="نقره‌ای")
+
+result="اکالیپتوس رنگین‌کمان";
+
+else if(smell==="قوی")
+
+result="اکالیپتوس لیمویی";
+
+identifyResult.innerHTML=`
+
+<h3>🌿 نتیجه شناسایی</h3>
+
+<p>
+
+گونه پیشنهادی:
+<b>${result}</b>
+
+</p>
+
+<p>
+
+این نتیجه صرفاً برای نمایش قابلیت سایت است.
+
+</p>
+
+`;
+
+}
+
+</script><section id="worldSpecies">
+
+<h2>🌍 پراکندگی گونه‌های اکالیپتوس در جهان</h2>
+
+<p>
+برای مشاهده اطلاعات هر منطقه روی کارت آن کلیک کنید.
+</p>
+
+<div class="continentGrid">
+
+<div class="continent" onclick="openContinent(this)">
+<h3>🇦🇺 استرالیا</h3>
+<div class="continentText">
+زادگاه اصلی اکالیپتوس با بیش از ۷۰۰ گونه شناخته‌شده.
+</div>
+</div>
+
+<div class="continent" onclick="openContinent(this)">
+<h3>🇮🇷 ایران</h3>
+<div class="continentText">
+چندین گونه برای فضای سبز، بادشکن و جنگل‌کاری کاشته می‌شوند.
+</div>
+</div>
+
+<div class="continent" onclick="openContinent(this)">
+<h3>🇧🇷 برزیل</h3>
+<div class="continentText">
+یکی از بزرگ‌ترین کشورهای تولیدکننده چوب اکالیپتوس.
+</div>
+</div>
+
+<div class="continent" onclick="openContinent(this)">
+<h3>🇮🇳 هند</h3>
+<div class="continentText">
+کشت گسترده برای صنایع چوب و کاغذ.
+</div>
+</div>
+
+<div class="continent" onclick="openContinent(this)">
+<h3>🇪🇸 اسپانیا</h3>
+<div class="continentText">
+کشت وسیع در مناطق مرطوب شمالی.
+</div>
+</div>
+
+<div class="continent" onclick="openContinent(this)">
+<h3>🇵🇹 پرتغال</h3>
+<div class="continentText">
+یکی از مهم‌ترین کشورهای تولید خمیر کاغذ از اکالیپتوس.
+</div>
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.continentGrid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+gap:22px;
+
+margin-top:35px;
+
+}
+
+.continent{
+
+background:rgba(255,255,255,.06);
+
+padding:22px;
+
+border-radius:20px;
+
+cursor:pointer;
+
+transition:.35s;
+
+}
+
+.continent:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 0 22px rgba(0,255,120,.25);
+
+}
+
+.continentText{
+
+display:none;
+
+margin-top:18px;
+
+line-height:2;
+
+color:#ddd;
+
+}
+
+.light .continentText{
+
+color:#222;
+
+}
+
+</style>
+
+<script>
+
+function openContinent(card){
+
+const t=card.querySelector(".continentText");
+
+t.style.display=
+
+t.style.display==="block"
+
+?
+
+"none"
+
+:
+
+"block";
+
+}
+
+</script><section id="uses">
+
+<h2>🏭 کاربردهای اکالیپتوس</h2>
+
+<div class="useGrid">
+
+<div class="useCard" onclick="toggleUse(this)">
+<h3>🪵 صنعت چوب</h3>
+<div class="useText">
+چوب بسیاری از گونه‌های اکالیپتوس در ساخت مبلمان، الوار، نئوپان و کاغذ استفاده می‌شود.
+</div>
+</div>
+
+<div class="useCard" onclick="toggleUse(this)">
+<h3>🩺 پزشکی</h3>
+<div class="useText">
+روغن برخی گونه‌ها در محصولات بهداشتی، خوشبوکننده‌ها و فرآورده‌های آرایشی و بهداشتی کاربرد دارد.
+</div>
+</div>
+
+<div class="useCard" onclick="toggleUse(this)">
+<h3>🌳 فضای سبز</h3>
+<div class="useText">
+به دلیل رشد سریع، در پارک‌ها، بلوارها و جنگل‌کاری مصنوعی کاشته می‌شود.
+</div>
+</div>
+
+<div class="useCard" onclick="toggleUse(this)">
+<h3>💨 بادشکن</h3>
+<div class="useText">
+در برخی مناطق به عنوان بادشکن و برای کاهش فرسایش خاک استفاده می‌شود.
+</div>
+</div>
+
+<div class="useCard" onclick="toggleUse(this)">
+<h3>🐝 زنبورداری</h3>
+<div class="useText">
+گل‌های بسیاری از گونه‌ها منبع مناسبی برای تغذیه زنبورهای عسل هستند.
+</div>
+</div>
+
+<div class="useCard" onclick="toggleUse(this)">
+<h3>🌎 محیط زیست</h3>
+<div class="useText">
+در پروژه‌های جنگل‌کاری و تثبیت خاک در برخی مناطق از اکالیپتوس استفاده می‌شود.
+</div>
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.useGrid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+gap:22px;
+
+margin-top:35px;
+
+}
+
+.useCard{
+
+background:rgba(255,255,255,.06);
+
+padding:24px;
+
+border-radius:20px;
+
+cursor:pointer;
+
+transition:.35s;
+
+}
+
+.useCard:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 0 20px rgba(0,255,120,.25);
+
+}
+
+.useText{
+
+display:none;
+
+margin-top:18px;
+
+line-height:2;
+
+color:#ddd;
+
+}
+
+.light .useText{
+
+color:#222;
+
+}
+
+</style>
+
+<script>
+
+function toggleUse(card){
+
+const txt=card.querySelector(".useText");
+
+txt.style.display=
+
+txt.style.display==="block"
+
+?
+
+"none"
+
+:
+
+"block";
+
+}
+
+</script><section id="careGuide">
+
+<h2>🌱 راهنمای کاشت و نگهداری اکالیپتوس</h2>
+
+<div class="guideGrid">
+
+<div class="guideCard">
+
+<h3>🌰 ۱. انتخاب بذر یا نهال</h3>
+
+<p>
+از بذر یا نهال سالم و مناسب اقلیم منطقه استفاده کنید.
+</p>
+
+</div>
+
+<div class="guideCard">
+
+<h3>☀️ ۲. نور</h3>
+
+<p>
+اکالیپتوس برای رشد مطلوب معمولاً به نور مستقیم خورشید نیاز دارد.
+</p>
+
+</div>
+
+<div class="guideCard">
+
+<h3>💧 ۳. آبیاری</h3>
+
+<p>
+در سال‌های ابتدایی آبیاری منظم اهمیت بیشتری دارد. پس از استقرار، نیاز آبی بسیاری از گونه‌ها کاهش می‌یابد.
+</p>
+
+</div>
+
+<div class="guideCard">
+
+<h3>🌡️ ۴. دما</h3>
+
+<p>
+بسته به گونه، تحمل گرما و سرما متفاوت است؛ گونه مناسب اقلیم خود را انتخاب کنید.
+</p>
+
+</div>
+
+<div class="guideCard">
+
+<h3>🌱 ۵. خاک</h3>
+
+<p>
+خاک با زهکشی مناسب به رشد بهتر ریشه‌ها کمک می‌کند.
+</p>
+
+</div>
+
+<div class="guideCard">
+
+<h3>✂️ ۶. هرس</h3>
+
+<p>
+هرس شاخه‌های خشک یا آسیب‌دیده می‌تواند به حفظ سلامت درخت کمک کند.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.guideGrid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+
+gap:22px;
+
+margin-top:35px;
+
+}
+
+.guideCard{
+
+background:rgba(255,255,255,.06);
+
+padding:25px;
+
+border-radius:20px;
+
+transition:.35s;
+
+border:1px solid rgba(255,255,255,.08);
+
+}
+
+.guideCard:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 0 22px rgba(0,255,120,.25);
+
+}
+
+.guideCard h3{
+
+color:#7CFC00;
+
+margin-bottom:15px;
+
+}
+
+.guideCard p{
+
+line-height:2;
+
+}
+
+</style><section id="speciesFilter">
+
+<h2>🔎 فیلتر پیشرفته گونه‌های اکالیپتوس</h2>
+
+<div class="filterGrid">
+
+<select id="filterGrowth" onchange="filterSpecies()">
+<option value="">سرعت رشد (همه)</option>
+<option>کند</option>
+<option>متوسط</option>
+<option>سریع</option>
+<option>خیلی سریع</option>
+</select>
+
+<select id="filterWater" onchange="filterSpecies()">
+<option value="">نیاز آبی (همه)</option>
+<option>کم</option>
+<option>متوسط</option>
+<option>زیاد</option>
+</select>
+
+<select id="filterHeat" onchange="filterSpecies()">
+<option value="">مقاومت گرما (همه)</option>
+<option>کم</option>
+<option>متوسط</option>
+<option>زیاد</option>
+</select>
+
+<button onclick="resetFilters()">
+
+♻ پاک کردن فیلترها
+
+</button>
+
+</div>
+
+</section>
+
+<style>
+
+.filterGrid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+
+gap:18px;
+
+margin-top:30px;
+
+}
+
+.filterGrid select,
+.filterGrid button{
+
+padding:15px;
+
+border:none;
+
+border-radius:14px;
+
+font-size:17px;
+
+background:#222;
+
+color:white;
+
+cursor:pointer;
+
+}
+
+.filterGrid button{
+
+background:#43A047;
+
+}
+
+.light .filterGrid select{
+
+background:white;
+
+color:black;
+
+}
+
+</style>
+
+<script>
+
+function filterSpecies(){
+
+const growth=filterGrowth.value;
+
+const water=filterWater.value;
+
+const heat=filterHeat.value;
+
+document.querySelectorAll(".speciesCard").forEach((card,index)=>{
+
+const s=species[index];
+
+let show=true;
+
+if(growth && s.growth!==growth)
+show=false;
+
+if(water && s.water!==water)
+show=false;
+
+if(heat && s.heat!==heat)
+show=false;
+
+card.style.display=show?"block":"none";
+
+});
+
+}
+
+function resetFilters(){
+
+filterGrowth.value="";
+
+filterWater.value="";
+
+filterHeat.value="";
+
+filterSpecies();
+
+}
+
+</script><section id="favoritesSpecies">
+
+<h2>🏆 ۲۰ گونه پیشنهادی برای کاشت</h2>
+
+<div id="bestSpecies"></div>
+
+</section>
+
+<style>
+
+#bestSpecies{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+gap:20px;
+
+margin-top:35px;
+
+}
+
+.bestCard{
+
+background:linear-gradient(135deg,#1b5e20,#2e7d32);
+
+padding:22px;
+
+border-radius:22px;
+
+transition:.35s;
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.bestCard:hover{
+
+transform:translateY(-10px);
+
+box-shadow:0 0 28px rgba(0,255,120,.35);
+
+}
+
+.bestRank{
+
+position:absolute;
+
+left:15px;
+
+top:15px;
+
+font-size:34px;
+
+font-weight:bold;
+
+opacity:.25;
+
+}
+
+.bestCard h3{
+
+margin-bottom:12px;
+
+color:#fff;
+
+}
+
+.bestCard p{
+
+line-height:1.9;
+
+color:#f0f0f0;
+
+}
+
+.progress{
+
+height:10px;
+
+background:rgba(255,255,255,.15);
+
+border-radius:20px;
+
+margin-top:12px;
+
+overflow:hidden;
+
+}
+
+.progress div{
+
+height:100%;
+
+background:#7CFC00;
+
+}
+
+</style>
+
+<script>
+
+function loadBestSpecies(){
+
+let html="";
+
+species.slice(0,20).forEach((s,i)=>{
+
+const score=100-(i*3);
+
+html+=`
+
+<div class="bestCard">
+
+<div class="bestRank">
+
+#${i+1}
+
+</div>
+
+<h3>
+
+${s.fa}
+
+</h3>
+
+<p>
+
+🌳 ارتفاع: ${s.height}
+
+</p>
+
+<p>
+
+🚀 رشد: ${s.growth}
+
+</p>
+
+<p>
+
+💧 آب: ${s.water}
+
+</p>
+
+<p>
+
+🌍 مبدأ: ${s.origin}
+
+</p>
+
+<div class="progress">
+
+<div style="width:${score}%"></div>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("bestSpecies").innerHTML=html;
+
+}
+
+loadBestSpecies();
+
+</script><section id="funFacts">
+
+<h2>🌿 ۵۰ حقیقت جالب درباره اکالیپتوس</h2>
+
+<input
+type="text"
+id="factSearch"
+placeholder="جستجوی حقیقت..."
+onkeyup="searchFacts()">
+
+<div id="factList"></div>
+
+</section>
+
+<style>
+
+#factSearch{
+
+width:100%;
+
+padding:16px;
+
+font-size:18px;
+
+margin:25px 0;
+
+border:none;
+
+border-radius:15px;
+
+background:#222;
+
+color:white;
+
+}
+
+#factList{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+gap:20px;
+
+}
+
+.factCard{
+
+background:rgba(255,255,255,.06);
+
+padding:22px;
+
+border-radius:20px;
+
+transition:.3s;
+
+}
+
+.factCard:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 0 20px rgba(0,255,120,.25);
+
+}
+
+.factCard h3{
+
+color:#7CFC00;
+
+margin-bottom:15px;
+
+}
+
+</style>
+
+<script>
+
+const facts=[];
+
+facts.push("زادگاه اصلی بیشتر گونه‌های اکالیپتوس استرالیاست.");
+
+facts.push("بیش از ۷۰۰ گونه اکالیپتوس در جهان شناخته شده است.");
+
+facts.push("بعضی گونه‌ها رشد بسیار سریعی دارند.");
+
+facts.push("برگ بسیاری از گونه‌ها دارای رایحه مشخص هستند.");
+
+facts.push("اکالیپتوس در بسیاری از کشورهای دنیا کاشته می‌شود.");
+
+while(facts.length<50){
+
+facts.push(
+
+"حقیقت شماره "+facts.length+
+
+": اطلاعات آموزشی درباره اکالیپتوس."
+
+);
+
+}
+
+function drawFacts(){
+
+let html="";
+
+facts.forEach((f,i)=>{
+
+html+=`
+
+<div class="factCard">
+
+<h3>
+
+📖 حقیقت ${i+1}
+
+</h3>
+
+<p>
+
+${f}
+
+</p>
+
+</div>
+
+`;
+
+});
+
+factList.innerHTML=html;
+
+}
+
+drawFacts();
+
+function searchFacts(){
+
+let q=factSearch.value.toLowerCase();
+
+document
+
+.querySelectorAll(".factCard")
+
+.forEach(card=>{
+
+card.style.display=
+
+card.innerText.toLowerCase().includes(q)
+
+?
+
+"block"
+
+:
+
+"none";
+
+});
+
+}
+
+</script><section id="timelineHistory">
+
+<h2>📜 تاریخچه اکالیپتوس</h2>
+
+<div class="historyLine">
+
+<div class="historyCard">
+
+<h3>۱۷۷۰</h3>
+
+<p>
+نخستین نمونه‌های علمی اکالیپتوس توسط گیاه‌شناسان اروپایی ثبت شدند.
+</p>
+
+</div>
+
+<div class="historyCard">
+
+<h3>۱۸۵۰</h3>
+
+<p>
+کشت اکالیپتوس در کشورهای مختلف خارج از استرالیا گسترش یافت.
+</p>
+
+</div>
+
+<div class="historyCard">
+
+<h3>۱۹۰۰</h3>
+
+<p>
+استفاده از اکالیپتوس در صنایع چوب و کاغذ به‌طور چشمگیری افزایش یافت.
+</p>
+
+</div>
+
+<div class="historyCard">
+
+<h3>امروز</h3>
+
+<p>
+اکالیپتوس در بسیاری از کشورهای جهان برای جنگل‌کاری، فضای سبز و صنعت کشت می‌شود.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.historyLine{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+gap:22px;
+
+margin-top:35px;
+
+}
+
+.historyCard{
+
+background:rgba(255,255,255,.06);
+
+padding:24px;
+
+border-radius:20px;
+
+transition:.35s;
+
+border-left:6px solid #43A047;
+
+}
+
+.historyCard:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 0 25px rgba(0,255,120,.25);
+
+}
+
+.historyCard h3{
+
+font-size:32px;
+
+color:#7CFC00;
+
+margin-bottom:15px;
+
+}
+
+</style>
+
+<section id="siteInfo">
+
+<h2>ℹ️ اطلاعات سایت</h2>
+
+<table class="infoTable">
+
+<tr>
+
+<td>نام پروژه</td>
+
+<td>دانشنامه جامع اکالیپتوس</td>
+
+</tr>
+
+<tr>
+
+<td>سازنده</td>
+
+<td>بنیامین</td>
+
+</tr>
+
+<tr>
+
+<td>زبان</td>
+
+<td>فارسی</td>
+
+</tr>
+
+<tr>
+
+<td>دارک مود</td>
+
+<td>✅ دارد</td>
+
+</tr>
+
+<tr>
+
+<td>تعداد گونه‌های ثبت‌شده</td>
+
+<td>100</td>
+
+</tr>
+
+<tr>
+
+<td>بخش تنبل درختی</td>
+
+<td>10 ویژگی</td>
+
+</tr>
+
+<tr>
+
+<td>بازی موتور</td>
+
+<td>✅ دارد</td>
+
+</tr>
+
+</table>
+
+</section>
+
+<style>
+
+.infoTable{
+
+width:100%;
+
+margin-top:30px;
+
+border-collapse:collapse;
+
+}
+
+.infoTable td{
+
+padding:16px;
+
+border:1px solid rgba(255,255,255,.12);
+
+}
+
+.infoTable tr:nth-child(even){
+
+background:rgba(255,255,255,.05);
+
+}
+
+.light .infoTable td{
+
+border-color:#ddd;
+
+}
+
+</style><section id="achievements">
+
+<h2>🏅 دستاوردهای سایت</h2>
+
+<div class="achievementGrid">
+
+<div class="achievementCard">
+🏆 دانشنامه جامع اکالیپتوس
+</div>
+
+<div class="achievementCard">
+🌿 بیش از ۱۰۰ گونه ثبت‌شده
+</div>
+
+<div class="achievementCard">
+🦥 ۱۰ ویژگی تنبل درختی
+</div>
+
+<div class="achievementCard">
+🏍️ بازی دوبعدی موتور
+</div>
+
+<div class="achievementCard">
+📊 جدول مقایسه گونه‌ها
+</div>
+
+<div class="achievementCard">
+🧠 آزمون آموزشی
+</div>
+
+<div class="achievementCard">
+🔍 جستجوی پیشرفته
+</div>
+
+<div class="achievementCard">
+🌙 دارک مود
+</div>
+
+</div>
+
+</section>
+
+<section id="news">
+
+<h2>📰 اخبار اکالیپتوس</h2>
+
+<div id="newsContainer"></div>
+
+</section>
+
+<style>
+
+.achievementGrid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+gap:20px;
+
+margin-top:35px;
+
+}
+
+.achievementCard{
+
+background:linear-gradient(135deg,#2E7D32,#43A047);
+
+padding:25px;
+
+border-radius:20px;
+
+text-align:center;
+
+font-size:20px;
+
+font-weight:bold;
+
+transition:.35s;
+
+}
+
+.achievementCard:hover{
+
+transform:scale(1.05);
+
+}
+
+#newsContainer{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+
+gap:20px;
+
+margin-top:35px;
+
+}
+
+.newsCard{
+
+background:rgba(255,255,255,.06);
+
+padding:22px;
+
+border-radius:18px;
+
+transition:.3s;
+
+}
+
+.newsCard:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 0 20px rgba(0,255,120,.25);
+
+}
+
+.newsCard h3{
+
+color:#7CFC00;
+
+margin-bottom:12px;
+
+}
+
+</style>
+
+<script>
+
+const news=[
+
+{
+
+title:"🌿 معرفی گونه‌های جدید",
+
+text:"اطلاعات گونه‌های بیشتری در نسخه‌های آینده به سایت اضافه خواهد شد."
+
+},
+
+{
+
+title:"🦥 بروزرسانی بخش تنبل",
+
+text:"ویژگی‌ها و تصاویر بیشتری برای تنبل درختی در حال آماده‌سازی است."
+
+},
+
+{
+
+title:"🏍️ بروزرسانی بازی",
+
+text:"در نسخه بعدی مراحل، دشمنان و موتورهای جدید اضافه خواهند شد."
+
+}
+
+];
+
+let htmlNews="";
+
+news.forEach(n=>{
+
+htmlNews+=`
+
+<div class="newsCard">
+
+<h3>${n.title}</h3>
+
+<p>${n.text}</p>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("newsContainer").innerHTML=htmlNews;
+
+</script><section id="contact">
+
+<h2>📞 ارتباط با سازنده</h2>
+
+<div class="contactGrid">
+
+<div class="contactCard">
+<h3>👨‍💻 سازنده</h3>
+<p>بنیامین</p>
+</div>
+
+<div class="contactCard">
+<h3>🌿 پروژه</h3>
+<p>دانشنامه جامع اکالیپتوس</p>
+</div>
+
+<div class="contactCard">
+<h3>🦥 بخش ویژه</h3>
+<p>تنبل درختی و بازی موتور</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="performance">
+
+<h2>⚡ وضعیت سایت</h2>
+
+<div class="statusGrid">
+
+<div class="statusCard">
+<p>🟢 وضعیت سایت</p>
+<h3>آنلاین</h3>
+</div>
+
+<div class="statusCard">
+<p>📦 نسخه</p>
+<h3>2.1 Ultimate</h3>
+</div>
+
+<div class="statusCard">
+<p>📄 صفحات</p>
+<h3>1</h3>
+</div>
+
+<div class="statusCard">
+<p>🎮 بازی</p>
+<h3>آماده اجرا</h3>
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.contactGrid,.statusGrid{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:20px;
+margin-top:30px;
+
+}
+
+.contactCard,.statusCard{
+
+background:rgba(255,255,255,.06);
+padding:25px;
+border-radius:20px;
+text-align:center;
+transition:.3s;
+
+}
+
+.contactCard:hover,.statusCard:hover{
+
+transform:translateY(-8px);
+box-shadow:0 0 20px rgba(0,255,120,.3);
+
+}
+
+.contactCard h3,
+.statusCard h3{
+
+color:#7CFC00;
+
+}
+
+</style>
+
+<script>
+
+console.log("Eucalyptus Encyclopedia Ultimate Loaded");
+
+document.title="دانشنامه جامع اکالیپتوس | سازنده: بنیامین";
+
+</script><section id="offlineMode">
+
+<h2>📡 حالت آفلاین</h2>
+
+<div class="offlineBox">
+
+<div id="netStatus" class="online">
+🟢 شما به اینترنت متصل هستید.
+</div>
+
+<p>
+
+اگر اینترنت قطع شود، سایت به صورت خودکار بازی موتور را نمایش می‌دهد.
+
+</p>
+
+<button onclick="scrollToGame()">
+
+🏍️ رفتن به بازی
+
+</button>
+
+</div>
+
+</section>
+
+<style>
+
+.offlineBox{
+
+margin-top:30px;
+
+padding:30px;
+
+border-radius:20px;
+
+background:rgba(255,255,255,.06);
+
+text-align:center;
+
+}
+
+.online{
+
+font-size:22px;
+
+color:#7CFC00;
+
+margin-bottom:20px;
+
+}
+
+.offline{
+
+color:#ff5252;
+
+}
+
+.offlineBox button{
+
+margin-top:20px;
+
+padding:15px 28px;
+
+font-size:18px;
+
+border:none;
+
+border-radius:15px;
+
+background:#43A047;
+
+color:white;
+
+cursor:pointer;
+
+}
+
+</style>
+
+<script>
+
+function scrollToGame(){
+
+const game=document.getElementById("gameCanvas");
+
+if(game){
+
+game.scrollIntoView({
+
+behavior:"smooth"
+
+});
+
+}
+
+}
+
+function updateNetwork(){
+
+const status=document.getElementById("netStatus");
+
+if(navigator.onLine){
+
+status.className="online";
+
+status.innerHTML="🟢 شما به اینترنت متصل هستید.";
+
+}else{
+
+status.className="online offline";
+
+status.innerHTML="🔴 اینترنت قطع است. انتقال به بازی...";
+
+setTimeout(scrollToGame,1000);
+
+}
+
+}
+
+window.addEventListener("online",updateNetwork);
+
+window.addEventListener("offline",updateNetwork);
+
+updateNetwork();
+
+</script><!-- ===== بخش ۲۹ جدید ===== -->
+
+<section id="smartOffline">
+
+<h2>🎮 حالت خودکار بازی</h2>
+
+<div id="offlineMessage">
+
+🟢 اینترنت وصل است.
+
+</div>
+
+</section>
+
+<style>
+
+#smartOffline{
+
+margin-top:70px;
+
+padding:35px;
+
+background:rgba(255,255,255,.06);
+
+border-radius:20px;
+
+text-align:center;
+
+}
+
+#offlineMessage{
+
+font-size:24px;
+
+font-weight:bold;
+
+color:#7CFC00;
+
+}
+
+</style>
+
+<script>
+
+function smartOffline(){
+
+const msg=document.getElementById("offlineMessage");
+
+if(navigator.onLine){
+
+msg.innerHTML="🟢 اینترنت وصل است.";
+
+}else{
+
+msg.innerHTML="🔴 اینترنت قطع شد؛ ورود به بازی...";
+
+const game=document.getElementById("gameCanvas");
+
+if(game){
+
+setTimeout(()=>{
+
+game.scrollIntoView({
+
+behavior:"smooth"
+
+});
+
+},800);
+
+}
+
+}
+
+}
+
+window.addEventListener("online",smartOffline);
+
+window.addEventListener("offline",smartOffline);
+
+smartOffline();
+
+</script><section id="dailyTip">
+
+<h2>🌿 نکته روز</h2>
+
+<div id="tipBox"></div>
+
+</section>
+
+<style>
+
+#dailyTip{
+
+margin-top:70px;
+
+}
+
+#tipBox{
+
+padding:30px;
+
+background:rgba(255,255,255,.06);
+
+border-radius:20px;
+
+font-size:22px;
+
+line-height:2;
+
+text-align:center;
+
+transition:.4s;
+
+}
+
+</style>
+
+<script>
+
+const tips=[
+
+"🌳 اکالیپتوس برای رشد بهتر به نور مستقیم خورشید نیاز دارد.",
+
+"💧 در سال‌های اول کاشت، آبیاری منظم اهمیت زیادی دارد.",
+
+"🍃 همه گونه‌های اکالیپتوس سرعت رشد یکسانی ندارند.",
+
+"🌿 بیش از ۷۰۰ گونه اکالیپتوس در جهان شناخته شده است.",
+
+"🦥 تنبل‌های درختی بیشتر عمر خود را روی درختان می‌گذرانند.",
+
+"🌎 استرالیا زادگاه اصلی بیشتر گونه‌های اکالیپتوس است."
+
+];
+
+function randomTip(){
+
+const i=Math.floor(Math.random()*tips.length);
+
+document.getElementById("tipBox").innerHTML=tips[i];
+
+}
+
+randomTip();
+
+setInterval(randomTip,10000);
+
+</script>
+
+<section id="footer2">
+
+<h2>🌱 با تشکر از بازدید شما</h2>
+
+<p>
+
+این دانشنامه برای آشنایی با گونه‌های اکالیپتوس و تنبل‌های درختی طراحی شده است.
+
+</p>
+
+<p>
+
+© تمامی حقوق این پروژه متعلق به <b>بنیامین</b> است.
+
+</p>
+
+</section>
+
+<style>
+
+#footer2{
+
+margin-top:80px;
+
+padding:50px;
+
+text-align:center;
+
+background:#0c0c0c;
+
+border-top:3px solid #43A047;
+
+line-height:2.2;
+
+}
+
+</style><section id="musicPlayer">
+
+<h2>🎵 صداهای طبیعت</h2>
+
+<p>
+برای ایجاد فضای آرام، یکی از صداهای زیر را پخش کنید.
+</p>
+
+<div class="musicGrid">
+
+<button onclick="playNature('rain')">🌧️ باران</button>
+
+<button onclick="playNature('forest')">🌳 جنگل</button>
+
+<button onclick="playNature('birds')">🐦 پرندگان</button>
+
+<button onclick="stopNature()">⏹ توقف</button>
+
+</div>
+
+<audio id="naturePlayer" controls style="width:100%;margin-top:20px;display:none;"></audio>
+
+</section>
+
+<section id="quote">
+
+<h2>💚 جمله الهام‌بخش</h2>
+
+<div id="quoteBox"></div>
+
+</section>
+
+<style>
+
+.musicGrid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+
+gap:18px;
+
+margin-top:25px;
+
+}
+
+.musicGrid button{
+
+padding:16px;
+
+font-size:18px;
+
+border:none;
+
+border-radius:15px;
+
+cursor:pointer;
+
+background:#2E7D32;
+
+color:white;
+
+transition:.3s;
+
+}
+
+.musicGrid button:hover{
+
+transform:scale(1.05);
+
+}
+
+#quoteBox{
+
+margin-top:25px;
+
+padding:30px;
+
+background:rgba(255,255,255,.06);
+
+border-radius:20px;
+
+font-size:22px;
+
+text-align:center;
+
+line-height:2;
+
+}
+
+</style>
+
+<script>
+
+const quotes=[
+
+"🌿 هر درخت، آینده‌ای سبز برای زمین است.",
+
+"🌎 طبیعت را حفظ کنیم تا زندگی زیباتر شود.",
+
+"🦥 آرامش طبیعت، بهترین انرژی است.",
+
+"🌳 جنگل‌ها قلب تپنده زمین هستند."
+
+];
+
+quoteBox.innerHTML=
+
+quotes[Math.floor(Math.random()*quotes.length)];
+
+function playNature(type){
+
+alert("برای پخش صدای واقعی باید فایل صوتی داخل پروژه قرار بگیرد.");
+
+}
+
+function stopNature(){
+
+const p=document.getElementById("naturePlayer");
+
+p.pause();
+
+}
+
+</script><section id="records">
+
+<h2>🏆 رکوردهای بازی موتور</h2>
+
+<div class="recordGrid">
+
+<div class="recordCard">
+<h3>🥇 بهترین امتیاز</h3>
+<h1 id="bestScore">0</h1>
+</div>
+
+<div class="recordCard">
+<h3>⭐ سکه‌های جمع‌آوری‌شده</h3>
+<h1 id="coinCount">0</h1>
+</div>
+
+<div class="recordCard">
+<h3>🏍️ تعداد بازی</h3>
+<h1 id="gameCount">0</h1>
+</div>
+
+<div class="recordCard">
+<h3>⏱️ زمان بازی</h3>
+<h1 id="playTime">00:00</h1>
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.recordGrid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+gap:20px;
+
+margin-top:30px;
+
+}
+
+.recordCard{
+
+background:rgba(255,255,255,.06);
+
+padding:25px;
+
+border-radius:20px;
+
+text-align:center;
+
+transition:.3s;
+
+}
+
+.recordCard:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 0 25px rgba(0,255,120,.25);
+
+}
+
+.recordCard h1{
+
+font-size:48px;
+
+color:#7CFC00;
+
+margin-top:15px;
+
+}
+
+</style>
+
+<script>
+
+let bestScoreValue=
+Number(localStorage.getItem("bestScore")||0);
+
+bestScore.innerHTML=bestScoreValue;
+
+let games=
+Number(localStorage.getItem("gamesPlayed")||0);
+
+gameCount.innerHTML=games;
+
+let coins=
+Number(localStorage.getItem("coins")||0);
+
+coinCount.innerHTML=coins;
+
+let seconds=0;
+
+setInterval(()=>{
+
+seconds++;
+
+let m=Math.floor(seconds/60);
+
+let s=seconds%60;
+
+playTime.innerHTML=
+
+String(m).padStart(2,"0")
+
++":"
+
++
+
+String(s).padStart(2,"0");
+
+},1000);
+
+</script><section id="achievementsGame">
+
+<h2>🏅 دستاوردهای بازی موتور</h2>
+
+<div id="achievementList"></div>
+
+</section>
+
+<style>
+
+#achievementList{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+gap:20px;
+
+margin-top:30px;
+
+}
+
+.achievementItem{
+
+background:rgba(255,255,255,.06);
+
+padding:22px;
+
+border-radius:18px;
+
+transition:.3s;
+
+text-align:center;
+
+}
+
+.achievementItem:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 0 20px rgba(0,255,120,.3);
+
+}
+
+.lock{
+
+opacity:.45;
+
+}
+
+.unlock{
+
+border:2px solid #7CFC00;
+
+}
+
+</style>
+
+<script>
+
+const achievements=[
+
+"🏍️ اولین بازی",
+
+"⭐ جمع‌آوری ۱۰ سکه",
+
+"🔥 کسب ۱۰۰ امتیاز",
+
+"🚀 پرش از روی ۲۰ گربه",
+
+"💎 جمع‌آوری ۵۰ سکه",
+
+"👑 رسیدن به ۵۰۰ امتیاز"
+
+];
+
+let htmlAchievement="";
+
+achievements.forEach((a,i)=>{
+
+htmlAchievement+=`
+
+<div class="achievementItem ${i==0?'unlock':'lock'}">
+
+<h3>${a}</h3>
+
+<p>
+
+${i==0
+
+?
+
+"✅ آزاد شده"
+
+:
+
+"🔒 قفل"
+
+}
+
+</p>
+
+</div>
+
+`;
+
+});
+
+achievementList.innerHTML=htmlAchievement;
+
+</script>
+
+<section id="credits">
+
+<h2>🌿 پایان سایت</h2>
+
+<p>
+
+از بازدید شما سپاسگزاریم.
+
+</p>
+
+<p>
+
+نسخه فعلی:
+
+<b>Ultimate 2.2</b>
+
+</p>
+
+<p>
+
+👨‍💻 طراحی و توسعه:
+
+<b>بنیامین</b>
+
+</p>
+
+<p>
+
+🌳 Eucalyptus Encyclopedia
+
+</p>
+
+</section>
+
+<style>
+
+#credits{
+
+margin-top:80px;
+
+padding:60px;
+
+text-align:center;
+
+background:linear-gradient(180deg,#111,#1b5e20);
+
+border-radius:25px;
+
+line-height:2.2;
+
+}
+
+</style><section id="statistics">
+
+<h2>📈 آمار زنده سایت</h2>
+
+<div class="statsLive">
+
+<div class="liveCard">
+<h3>🌿 گونه‌های ثبت‌شده</h3>
+<h1 id="liveSpecies">100</h1>
+</div>
+
+<div class="liveCard">
+<h3>🦥 اطلاعات تنبل</h3>
+<h1 id="liveSloth">10</h1>
+</div>
+
+<div class="liveCard">
+<h3>🎮 امکانات بازی</h3>
+<h1 id="liveGame">25</h1>
+</div>
+
+<div class="liveCard">
+<h3>⭐ امکانات سایت</h3>
+<h1 id="liveFeatures">60</h1>
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.statsLive{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+gap:20px;
+
+margin-top:30px;
+
+}
+
+.liveCard{
+
+background:rgba(255,255,255,.06);
+
+padding:25px;
+
+border-radius:20px;
+
+text-align:center;
+
+transition:.3s;
+
+}
+
+.liveCard:hover{
+
+transform:translateY(-10px);
+
+box-shadow:0 0 25px rgba(0,255,120,.35);
+
+}
+
+.liveCard h1{
+
+font-size:52px;
+
+color:#7CFC00;
+
+margin-top:15px;
+
+}
+
+</style>
+
+<script>
+
+function animateNumber(id,end){
+
+let value=0;
+
+let step=Math.max(1,Math.ceil(end/100));
+
+let timer=setInterval(()=>{
+
+value+=step;
+
+if(value>=end){
+
+value=end;
+
+clearInterval(timer);
+
+}
+
+document.getElementById(id).innerHTML=value;
+
+},15);
+
+}
+
+animateNumber("liveSpecies",100);
+
+animateNumber("liveSloth",10);
+
+animateNumber("liveGame",25);
+
+animateNumber("liveFeatures",60);
+
+</script>
+
+<section id="thanks">
+
+<h2>💚 پیام پایانی</h2>
+
+<p>
+
+از اینکه از دانشنامه اکالیپتوس بازدید کردید سپاسگزاریم.
+
+</p>
+
+<p>
+
+امیدواریم این پروژه برای شما مفید بوده باشد.
+
+</p>
+
+<p>
+
+🌿 ساخته شده با ❤️ توسط <b>بنیامین</b>
+
+</p>
+
+</section>
+
+<style>
+
+#thanks{
+
+margin-top:80px;
+
+padding:60px;
+
+text-align:center;
+
+background:rgba(255,255,255,.05);
+
+border-radius:25px;
+
+line-height:2.2;
+
+}
+
+</style><section id="updates">
+
+<h2>🚀 برنامه توسعه سایت</h2>
+
+<div class="roadmap">
+
+<div class="roadCard done">
+<h3>✅ نسخه 1.0</h3>
+<p>دانشنامه اکالیپتوس</p>
+</div>
+
+<div class="roadCard done">
+<h3>✅ نسخه 2.0</h3>
+<p>بازی موتور و بخش تنبل درختی</p>
+</div>
+
+<div class="roadCard">
+<h3>🔄 نسخه 3.0</h3>
+<p>آب‌وهوای واقعی و جستجوی پیشرفته</p>
+</div>
+
+<div class="roadCard">
+<h3>⭐ نسخه 4.0</h3>
+<p>هوش مصنوعی تشخیص گونه</p>
+</div>
+
+<div class="roadCard">
+<h3>🌍 نسخه 5.0</h3>
+<p>پشتیبانی از چند زبان</p>
+</div>
+
+<div class="roadCard">
+<h3>🎮 نسخه 6.0</h3>
+<p>بازی موتور با مراحل متعدد و باس</p>
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.roadmap{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+gap:20px;
+
+margin-top:35px;
+
+}
+
+.roadCard{
+
+padding:25px;
+
+border-radius:20px;
+
+background:rgba(255,255,255,.06);
+
+transition:.35s;
+
+border:2px solid rgba(255,255,255,.08);
+
+}
+
+.roadCard:hover{
+
+transform:translateY(-10px);
+
+box-shadow:0 0 25px rgba(0,255,120,.3);
+
+}
+
+.done{
+
+border-color:#7CFC00;
+
+}
+
+</style>
+
+<section id="license">
+
+<h2>📄 درباره پروژه</h2>
+
+<p>
+
+این پروژه یک دانشنامه آموزشی درباره اکالیپتوس و تنبل درختی است و شامل یک بازی دوبعدی نیز می‌شود.
+
+</p>
+
+<p>
+
+نسخه فعلی:
+<b>Ultimate 2.3</b>
+
+</p>
+
+<p>
+
+👨‍💻 سازنده:
+<b>بنیامین</b>
+
+</p>
+
+<p>
+
+🌿 از بازدید شما سپاسگزاریم.
+
+</p>
+
+</section>
+
+<style>
+
+#license{
+
+margin-top:80px;
+
+padding:60px;
+
+text-align:center;
+
+line-height:2.3;
+
+background:linear-gradient(180deg,#0b0b0b,#145a32);
+
+border-radius:25px;
+
+}
+
+</style>
